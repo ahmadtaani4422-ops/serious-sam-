@@ -1,0 +1,25 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build APK
+        uses: docker://barichello/godot-ci:4.7.2
+        with:
+          args: godot --headless --path . --export-debug Android build/SeriousDesertAssault.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Serious-Desert-Assault-APK
+          path: build/SeriousDesertAssault.apk
